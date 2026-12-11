@@ -11,7 +11,31 @@ const featuredProjects = allProjects
 
 <BaseLayout hideFooterContact={true}>
   <section class="hero-block">
-    <img src={SITE.avatar} alt={SITE.name} class="main-picture" />
+    <img
+      id="hero-avatar"
+      src={SITE.avatar}
+      alt={SITE.name}
+      class="main-picture"
+      style="cursor: pointer;"
+      title="Click for another photo"
+    />
+    <script is:inline define:vars={{ avatars: SITE.avatars }}>
+      (() => {
+        const img = document.getElementById('hero-avatar');
+        if (!img || !avatars || avatars.length < 2) return;
+
+        const pickNext = () => {
+          const prev = sessionStorage.getItem('lastAvatar');
+          const pool = avatars.filter((src) => src !== prev);
+          const next = pool[Math.floor(Math.random() * pool.length)];
+          sessionStorage.setItem('lastAvatar', next);
+          img.src = next;
+        };
+
+        pickNext();
+        img.addEventListener('click', pickNext);
+      })();
+    </script>
     <p class="hero-role">Engineer &amp; Master Student @ UNSW GSBME</p>
     <p class="hero-interests">
       Interests: neural decoding, neuromodulation, bionics, accelerating human learning, wearables, and IoT.
