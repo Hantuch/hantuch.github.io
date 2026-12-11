@@ -1,0 +1,369 @@
+:root {
+  --outer-bg: rgba(185, 186, 190, 0.883);
+  --sheet-bg: rgba(255, 255, 255, 0.94);
+  --sheet-border: rgba(55, 65, 81, 0.18);
+  --text: #111111;
+  --text-muted: #555555;
+  --rule: rgba(0, 0, 137, 0.14);
+  --hover: #147a2e;
+  --font-main: "Helvetica", "Courier New", sans-serif;
+  --font-code: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme='dark'] {
+  --outer-bg: #000000;
+  --sheet-bg: #090909;
+  --sheet-border: rgba(160, 175, 220, 0.22);
+  --text: #f0f0f0;
+  --text-muted: #9a9a9a;
+  --rule: rgba(255, 255, 255, 0.12);
+  --hover: #6ee798;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--outer-bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  min-height: 100vh;
+  animation: fadeInAnimation ease 0.8s;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fadeInAnimation {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--hover);
+}
+
+/* The signature hantuch.github.io centered framed sheet */
+main.sheet {
+  position: relative;
+  max-width: 840px;
+  margin: 0 auto;
+  background-color: var(--sheet-bg);
+  border: 2px solid var(--sheet-border);
+  border-radius: 14px;
+  padding: 1.5rem 2.5rem 2.25rem;
+}
+
+/* Subtle top-right theme toggle */
+.theme-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.1rem 0.5rem;
+  font-family: var(--font-main);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--hover);
+  border-color: var(--hover);
+}
+
+/* Header (centered, matching original hantuch.github.io) */
+.site-header {
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.header-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.header-title a:hover {
+  color: inherit;
+}
+
+.header-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+  letter-spacing: 1px;
+}
+
+.header-nav li {
+  display: inline-block;
+  margin: 0 0.55rem;
+}
+
+.header-nav a {
+  font-size: 0.98rem;
+}
+
+.header-nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Centered intro & contact block on Home (matches original top card) */
+.hero-block {
+  text-align: center;
+  padding: 0.2rem 0 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.main-picture {
+  width: 136px;
+  height: 136px;
+  object-fit: cover;
+  border: 1px solid var(--sheet-border);
+  border-radius: 50%;
+  margin: 0.35rem auto 0.7rem;
+  display: block;
+}
+
+.hero-role {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.hero-interests {
+  margin: 0 auto 1.25rem;
+  max-width: 600px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.contact-block {
+  margin-top: 0.75rem;
+}
+
+.contact-label {
+  margin: 0 0 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 1rem;
+  font-size: 0.94rem;
+}
+
+.contact-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Expanded left-aligned content sections inside the same sheet */
+.content-section {
+  text-align: left;
+  margin-bottom: 1.6rem;
+}
+
+.content-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.55rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.section-more {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-title {
+  margin: 1rem 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.page-lead {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  text-align: left;
+}
+
+/* Clean plain lists (zero pills, zero boxes) */
+.plain-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.plain-item {
+  margin-bottom: 0.7rem;
+}
+
+.plain-item:last-child {
+  margin-bottom: 0;
+}
+
+.item-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  line-height: 1.35;
+}
+
+.item-title {
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.item-year {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.item-desc {
+  margin: 0.1rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.42;
+}
+
+.item-meta {
+  margin: 0.1rem 0 0;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Detail / Article pages */
+.back-link {
+  display: inline-block;
+  margin: 0.5rem 0 1.25rem;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-meta {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+.prose {
+  text-align: left;
+}
+
+.prose h2,
+.prose h3 {
+  margin: 1.4rem 0 0.45rem;
+  font-size: 1.12rem;
+}
+
+.prose p {
+  margin: 0 0 0.95rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4rem;
+  margin: 0 0 1rem;
+}
+
+.prose li {
+  margin-bottom: 0.35rem;
+}
+
+.prose code {
+  font-family: var(--font-code);
+  font-size: 0.85em;
+}
+
+.prose pre {
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rule);
+  overflow-x: auto;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1rem 0;
+  border-radius: 4px;
+}
+
+.empty-note {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Footer on subpages */
+.site-footer {
+  margin-top: 2.5rem;
+  padding-top: 0.5rem;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 20px 10px 40px;
+  }
+
+  main.sheet {
+    padding: 2.25rem 1.25rem 2rem;
+  }
+
+  .item-line {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+}

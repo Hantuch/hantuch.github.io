@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, PUBLICATIONS } from '../data/site';
+
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout hideFooterContact={true}>
+  <section class="hero-block">
+    <img src={SITE.avatar} alt={SITE.name} class="main-picture" />
+    <p class="hero-role">Engineer &amp; Master Student @ UNSW GSBME</p>
+    <p class="hero-interests">
+      Interests: neural decoding, neuromodulation, bionics, accelerating human learning, wearables, and IoT.
+    </p>
+
+    <div class="contact-block">
+      <p class="contact-label">Contact</p>
+      <div class="contact-links">
+        <a href={`mailto:${SITE.links.unswEmail}`}>UNSW Email</a>
+        <a href={`mailto:${SITE.links.personalEmail}`}>Gmail</a>
+        <a href={SITE.links.github} target="_blank" rel="noopener">GitHub</a>
+        <a href={SITE.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={SITE.links.x} target="_blank" rel="noopener">Twitter</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="section-heading">
+      <h2>Projects</h2>
+      <a href="/projects" class="section-more">All projects</a>
+    </div>
+    <ul class="plain-list">
+      {
+        featuredProjects.map((project) => (
+          <li class="plain-item">
+            <div class="item-line">
+              <a href={`/projects/${project.id}`} class="item-title">
+                {project.data.title}
+              </a>
+              <span class="item-year">{project.data.year}</span>
+            </div>
+            <p class="item-desc">{project.data.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="content-section">
+    <div class="section-heading">
+      <h2>Publications</h2>
+      <a href="/publications" class="section-more">View all</a>
+    </div>
+    <ul class="plain-list">
+      {
+        PUBLICATIONS.map((pub) => (
+          <li class="plain-item">
+            <div class="item-line">
+              <span class="item-title" style="text-decoration: none;">
+                {pub.url ? (
+                  <a href={pub.url} target="_blank" rel="noopener">
+                    {pub.title}
+                  </a>
+                ) : (
+                  pub.title
+                )}
+              </span>
+              <span class="item-year">{pub.year}</span>
+            </div>
+            <p class="item-desc">{pub.authors}</p>
+            <p class="item-meta">{pub.venue}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

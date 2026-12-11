@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).filter((post) => !post.data.draft);
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const formattedDate = post.data.date.toISOString().slice(0, 10);
+---
+
+<BaseLayout title={post.data.title} description={post.data.summary}>
+  <a href="/blog" class="back-link">← Back to Blog</a>
+
+  <article class="prose">
+    <h2 class="page-title" style="margin-top: 0;">{post.data.title}</h2>
+    <p class="article-meta">{formattedDate}</p>
+
+    <Content />
+  </article>
+</BaseLayout>

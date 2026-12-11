@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  hideFooterContact?: boolean;
+}
+
+const { title, description = SITE.description, hideFooterContact = false } = Astro.props;
+const pageTitle = title ? `${title} - ${SITE.shortName}` : SITE.shortName;
+const pathname = Astro.url.pathname;
+
+const isActive = (href: string) => {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="sheet">
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="Toggle color theme"
+      >
+        dark
+      </button>
+
+      <header class="site-header">
+        <h1 class="header-title">
+          <a href="/">{SITE.name}</a>
+        </h1>
+        <nav class="header-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</a></li>
+            <li><a href="/projects" aria-current={isActive('/projects') ? 'page' : undefined}>Projects</a></li>
+            <li><a href="/publications" aria-current={isActive('/publications') ? 'page' : undefined}>Publications</a></li>
+            <li><a href="/blog" aria-current={isActive('/blog') ? 'page' : undefined}>Blog</a></li>
+            <li><a href={SITE.cvPath} target="_blank" rel="noopener">CV</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <slot />
+
+      {
+        !hideFooterContact && (
+          <footer class="site-footer">
+            <p class="contact-label">Contact</p>
+            <div class="contact-links">
+              <a href={`mailto:${SITE.links.unswEmail}`}>UNSW Email</a>
+              <a href={`mailto:${SITE.links.personalEmail}`}>Gmail</a>
+              <a href={SITE.links.github} target="_blank" rel="noopener">GitHub</a>
+              <a href={SITE.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+              <a href={SITE.links.x} target="_blank" rel="noopener">Twitter</a>
+            </div>
+          </footer>
+        )
+      }
+    </main>
+
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+
+        const updateLabel = () => {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          btn.textContent = isDark ? 'light' : 'dark';
+        };
+
+        updateLabel();
+
+        btn.addEventListener('click', () => {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          const next = isDark ? 'light' : 'dark';
+          if (next === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+          }
+          localStorage.setItem('theme', next);
+          updateLabel();
+        });
+      })();
+    </script>
+  </body>
+</html>

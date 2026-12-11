@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PUBLICATIONS } from '../data/site';
+---
+
+<BaseLayout title="Publications" description="Thesis work, conference posters, and publications.">
+  <section class="content-section">
+    <h2 class="page-title">Publications &amp; Presentations</h2>
+    <p class="page-lead">Thesis work, conference posters, and future papers.</p>
+
+    <ul class="plain-list">
+      {
+        PUBLICATIONS.map((pub) => (
+          <li class="plain-item">
+            <div class="item-line">
+              <span class="item-title" style="text-decoration: none;">
+                {pub.url ? (
+                  <a href={pub.url} target="_blank" rel="noopener">
+                    {pub.title}
+                  </a>
+                ) : (
+                  pub.title
+                )}
+              </span>
+              <span class="item-year">{pub.year}</span>
+            </div>
+            <p class="item-desc">{pub.authors}</p>
+            <p class="item-meta">{pub.venue}</p>
+            {pub.note && <p class="item-desc">{pub.note}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

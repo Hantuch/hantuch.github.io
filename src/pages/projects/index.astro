@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => b.data.year - a.data.year || a.data.order - b.data.order
+);
+---
+
+<BaseLayout title="Projects" description="Engineering, embedded systems, renewables, and biomedical projects.">
+  <section class="content-section">
+    <h2 class="page-title">Projects</h2>
+    <p class="page-lead">
+      Industrial telemetry, solar monitoring systems, embedded hardware, and biomedical prototypes.
+    </p>
+
+    <ul class="plain-list">
+      {
+        projects.map((project) => (
+          <li class="plain-item">
+            <div class="item-line">
+              <a href={`/projects/${project.id}`} class="item-title">
+                {project.data.title}
+              </a>
+              <span class="item-year">{project.data.year}</span>
+            </div>
+            <p class="item-desc">{project.data.summary}</p>
+            {project.data.org && <p class="item-meta">{project.data.org}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
