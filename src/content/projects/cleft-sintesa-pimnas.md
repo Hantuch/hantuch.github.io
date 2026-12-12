@@ -9,7 +9,7 @@ featured: false
 order: 6
 ---
 
-Cleft Sintesa was a student applied-technology project (PKM-T, Program Kreativitas Mahasiswa - Penerapan Teknologi) developed in collaboration with the Cleft and Craniofacial Center (CCC) unit at RSCM-FKUI, Jakarta, with dr. Prasetyanugraheni Kreshanti, SpBP-RE(KKF) as our clinical partner. It was a 5-person multidisciplinary team at the University of Indonesia advised by Dr.Eng. Radon Dhelika, B.Eng., M.Eng. Rendi Chevi (Biomedical Engineering) led the vision and technical direction, Refanka Nabil Assalam (Telecommunication Engineering) and Yolanda Natalia (Industrial Engineering) handled pitching and coordination, Nurchalis Rasyid (Medicine / FKUI) bridged the clinical side, and I worked as the hardware and technical guy for prototyping, design, and fabrication.
+Cleft Sintesa was a student applied-technology project (PKM-T, Program Kreativitas Mahasiswa - Penerapan Teknologi) developed in collaboration with the Cleft and Craniofacial Center (CCC) unit at RSCM-FKUI, Jakarta, with dr. Prasetyanugraheni Kreshanti, SpBP-RE(KKF) as our clinical partner. It was a 5-person multidisciplinary team at the University of Indonesia advised by Dr.Eng. Radon Dhelika, B.Eng., M.Eng. Rendi Chevi (Electrical Engineering, Biomedical) led the vision and technical direction, Refanka Nabil Assalam (Electrical Engineering, Telecommunications) and Yolanda Natalia (Industrial Engineering) handled pitching and coordination, Nurchalis Rasyid (Medicine / FKUI) bridged the clinical side, and I (Electrical Engineering, Biomedical) worked as the hardware and technical guy for prototyping, design, and fabrication.
 
 ### Clinical Problem
 
