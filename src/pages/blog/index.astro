@@ -9,16 +9,14 @@ const posts = (await getCollection('blog'))
 const formatDate = (date: Date) => date.toISOString().slice(0, 10);
 ---
 
-<BaseLayout title="Blog" description="Notes and writing.">
+<BaseLayout title="Blog" description="Graveyard of ideas.">
   <section class="content-section">
     <h2 class="page-title">Blog</h2>
-    <p class="page-lead">
-      Occasional notes on embedded systems, signal processing, biomedical engineering, and whatever I'm tinkering with.
-    </p>
+    <p class="page-lead">Graveyard of ideas.</p>
 
     {
       posts.length === 0 ? (
-        <p class="empty-note">No published posts yet.</p>
+        <p class="empty-note">Nothing here yet.</p>
       ) : (
         <ul class="plain-list">
           {posts.map((post) => (
