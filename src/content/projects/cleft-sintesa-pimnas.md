@@ -42,7 +42,6 @@ We proposed a low-cost 3D face reconstruction method for cleft lip simulator mol
 - Tested on a topologically normal adult face first, then on a real infant patient with a unilateral cleft lip at CCC RSCM (with parental consent).
 - 3D-printed the unilateral cleft lip model and molding as an initial prototype; qualitative evaluation by plastic surgeons at CCC yielded a favorable response and demand for follow-up R&D.
 - Awarded Kemenristekdikti PKM-T grant funding and selected as a **National Finalist at PIMNAS 2019**.
-- Unpublished manuscript: *"3D Face and Cleft Lip Reconstruction with Edge Modelling Method: An Initial Prototype"* (Rendi Chevi, Hanif Rachmadani, Refanka Nabil Assalam, Yolanda Natalia, Nurchalis Rasyid, and Radon Dhelika).
 
 <figure>
   <img src="/images/projects/cleft-sintesa/cleft-3d-reconstruction.jpg" alt="Side, front, and three-quarter renders of the reconstructed unilateral cleft lip 3D model" />
