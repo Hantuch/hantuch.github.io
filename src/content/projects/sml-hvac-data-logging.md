@@ -16,4 +16,4 @@ Built a pilot custom data logging system installed at Sinarmas Land's Green Offi
 - Streamed acquired metrics to Powerbrain's cloud server, exposing structured endpoints via APIs for remote retrieval and energy auditing.
 
 ### Outcome
-Eliminated manual chiller logging, improved operational visibility for HVAC audits, and helped reduce maintenance overhead.
+Deployed as a pilot proof-of-concept and ran unattended for roughly 2 to 3 years, automating chiller telemetry collection over Modbus RTU before the project wound down without scaling further.
