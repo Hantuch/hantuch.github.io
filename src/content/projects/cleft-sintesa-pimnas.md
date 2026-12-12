@@ -31,9 +31,24 @@ We put together a 3-stage pipeline built around off-the-shelf components and ope
 2. **3D Edge Modelling:** The multi-view photos were placed as angled 2D reference planes in Blender matching their tracked orientations. From there, the team constructed quad-based facial topology (edge loops for the eyes, nose, cheeks, and forehead, plus a separate custom mesh for the unilateral cleft lip region) by iteratively fitting vertex depths across views.
 3. **Subdivision & 3D-Printed Mold:** The reconstructed mesh was refined using Catmull-Clark subdivision and 3D-printed into a physical cleft lip model and mold ready for silicone casting.
 
+<figure>
+  <img src="/images/projects/cleft-sintesa/hardware-setup.jpg" alt="3D-printed orientation tracker device mounted on a smartphone and tripod" />
+  <figcaption>Custom 3D-printed orientation tracker (Arduino Nano, MPU-6050, OLED) mounted with the smartphone camera on a tripod.</figcaption>
+</figure>
+
+<figure>
+  <img src="/images/projects/cleft-sintesa/multiview-blender.jpg" alt="Multi-view photo reference planes arranged around a 3D wireframe head mesh in Blender" />
+  <figcaption>Multi-view reference planes positioned in Blender according to tracked capture angles for 3D edge modelling.</figcaption>
+</figure>
+
 ### Validation & Outcome
 
 - Tested first on an adult face, then on a real infant patient with a unilateral cleft lip at CCC RSCM (with parental consent).
 - The 3D-printed prototype was evaluated qualitatively by plastic surgeons at CCC RSCM, who responded positively and requested follow-up work for surgical training and case planning.
 - Awarded Kemenristekdikti PKM-T grant funding and selected as a **National Finalist at PIMNAS 2019**.
 - Documented the pipeline in an unpublished manuscript: *"3D Face and Cleft Lip Reconstruction with Edge Modelling Method: An Initial Prototype"* (Rendi Chevi, Hanif Rachmadani, Refanka Nabil Assalam, Yolanda Natalia, Nurchalis Rasyid, and Radon Dhelika).
+
+<figure>
+  <img src="/images/projects/cleft-sintesa/cleft-3d-reconstruction.jpg" alt="Side, front, and three-quarter renders of the reconstructed unilateral cleft lip 3D model" />
+  <figcaption>Reconstructed 3D model of a unilateral cleft lip case (side, front, and three-quarter views) ready for 3D printing and mold casting.</figcaption>
+</figure>
