@@ -24,16 +24,53 @@ const featuredProjects = allProjects
         const img = document.getElementById('hero-avatar');
         if (!img || !avatars || avatars.length < 2) return;
 
-        const pickNext = () => {
+        let swapping = false;
+
+        const chooseNext = () => {
           const prev = sessionStorage.getItem('lastAvatar');
           const pool = avatars.filter((src) => src !== prev);
           const next = pool[Math.floor(Math.random() * pool.length)];
           sessionStorage.setItem('lastAvatar', next);
-          img.src = next;
+          return next;
         };
 
-        pickNext();
-        img.addEventListener('click', pickNext);
+        // Initial load: set immediately without extra flicker
+        img.src = chooseNext();
+
+        // Click: preload next photo and cross-fade smoothly
+        img.addEventListener('click', () => {
+          if (swapping) return;
+          swapping = true;
+          const next = chooseNext();
+          const preload = new Image();
+          let loaded = false;
+          let faded = false;
+
+          const finish = () => {
+            if (!loaded || !faded) return;
+            img.src = next;
+            requestAnimationFrame(() => {
+              img.classList.remove('is-swapping');
+              swapping = false;
+            });
+          };
+
+          preload.onload = () => {
+            loaded = true;
+            finish();
+          };
+          preload.onerror = () => {
+            loaded = true;
+            finish();
+          };
+          preload.src = next;
+
+          img.classList.add('is-swapping');
+          setTimeout(() => {
+            faded = true;
+            finish();
+          }, 200);
+        });
       })();
     </script>
     <p class="hero-role">Engineer &amp; Master Student @ UNSW GSBME</p>
