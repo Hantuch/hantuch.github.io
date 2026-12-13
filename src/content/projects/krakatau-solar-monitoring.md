@@ -1,20 +1,32 @@
 ---
 title: "Krakatau Daya Listrik Solar Plant Monitoring"
 year: 2023
-summary: "Solar plant monitoring pipeline via Huawei FusionSolar OpenAPI, local database storage, and custom executive dashboard."
-role: "Software Engineer"
+summary: "Multi-site solar plant monitoring via Huawei FusionSolar OpenAPI, two remote pyranometer nodes, and a central Grafana TV dashboard."
+role: "Software & Systems Engineer"
 org: "PT. Powerbrain Automasi Energi (for PT. Krakatau Chandra Energy)"
-tags: ["Renewables", "Python", "OpenAPI", "PostgreSQL", "Grafana"]
+tags: ["Renewables", "Python", "OpenAPI", "Modbus", "Grafana"]
 featured: true
 order: 1
 ---
 
-Developed a solar plant monitoring system for PT. Krakatau Chandra Energy (formerly PT Krakatau Daya Listrik) across their solar plants in Cilegon, Banten.
+Developed a multi-site solar plant monitoring system and central TV dashboard for PT Krakatau Chandra Energy (formerly PT Krakatau Daya Listrik) across their solar installations in Cilegon, Banten. The architecture is similar to the Jayapura GIZ monitoring setup, scaled up to combine telemetry from 12 solar sites and 2 remote pyranometer stations into a single central display.
 
-### Architecture & Approach
-- Integrated with **Huawei's FusionSolar OpenAPI** to pull plant generation statistics without duplicating on-site data acquisition hardware.
-- Stored time-series metrics in a local database for reliable, low-latency access and historical retention.
-- Built a custom monitoring dashboard displayed in the board's meeting room.
+### Data Acquisition & Remote Nodes
 
-### Outcome
-Delivered a cost-effective, streamlined monitoring workflow by leveraging the existing logging infrastructure rather than deploying parallel acquisition hardware.
+Rather than duplicating inverter logging hardware across all 12 sites, a Python logger running on a `systemd` timer pulls plant and device generation metrics directly from Huawei's FusionSolar OpenAPI and stores them in a local database on a central Intel NUC.
+
+For live solar irradiance (`W/m²`), two remote field panels were deployed at separate plant sites, each containing an Orange Pi mini PC, a USR-N510 RS-485 gateway, and a Tenda 4G router inside a DIN-rail housing. Each remote node polls its pyranometer on a `systemd` schedule and feeds irradiance data back to the central NUC.
+
+### Central TV Dashboard
+
+The central Intel NUC drives a wall-mounted TV in the office running two Grafana dashboards: an overall summary view (daily and cumulative MWh yield, estimated CO2 reduction, cost savings, monthly and yearly yield charts, plus live irradiance from both pyranometers) and a per-site view breaking down live active power and yields across all 12 PV sites.
+
+<figure>
+  <img src="/images/projects/krakatau-solar/dashboard-overview.jpg" alt="KDL Solar Power Plant Grafana TV dashboard showing total yield, CO2 reduction, cost savings, monthly and yearly charts, and live irradiance from two pyranometers" />
+  <figcaption>Plant-wide Grafana summary dashboard with cumulative yield, CO2 reduction, cost savings, and live irradiance from both remote pyranometers.</figcaption>
+</figure>
+
+<figure>
+  <img src="/images/projects/krakatau-solar/dashboard-sites.jpg" alt="KDL Solar Power Plant Grafana TV dashboard showing live active power, daily yield, and total yield across 12 solar plant sites" />
+  <figcaption>Per-site Grafana dashboard breaking down live active power, daily yield, and total yield across all 12 solar sites.</figcaption>
+</figure>
