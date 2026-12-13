@@ -5,7 +5,7 @@ summary: "End-to-end Modbus TCP monitoring system for a hybrid SMA solar plant i
 role: "Systems & Monitoring Engineer"
 org: "PT. Powerbrain Automasi Energi (for GIZ & Papua Dept. of Forestry)"
 tags: ["Renewables", "Modbus TCP", "SMA", "Tailscale", "Grafana"]
-featured: true
+featured: false
 order: 2
 ---
 

@@ -5,7 +5,7 @@ summary: "Centralized telemetry across 5 solar inverter sites engineered to coex
 role: "Project Manager & Systems Design"
 org: "PT. Powerbrain Automasi Energi (for PT PLN Nusantara Power, formerly PJB)"
 tags: ["Industrial IoT", "Solar", "Data Logging", "Embedded"]
-featured: true
+featured: false
 order: 3
 ---
 
