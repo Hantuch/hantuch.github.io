@@ -5,7 +5,7 @@ summary: "Multi-site solar plant monitoring via Huawei FusionSolar OpenAPI, two 
 role: "Software & Systems Engineer"
 org: "PT. Powerbrain Automasi Energi (for PT. Krakatau Chandra Energy)"
 tags: ["Renewables", "Python", "OpenAPI", "Modbus", "Grafana"]
-featured: true
+featured: false
 order: 1
 ---
 
