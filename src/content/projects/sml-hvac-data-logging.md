@@ -9,7 +9,7 @@ featured: false
 order: 4
 ---
 
-Built and deployed a pilot HVAC chiller telemetry system for PT Sinarmas Land at their Green Office Park 6 / MyRepublic Plaza building in BSD City, Tangerang. What started as a straightforward data logger install turned into a multi-visit integration project spanning August to October 2022 across the building team, Trane, and the building automation (BAS) vendor.
+Built and deployed a pilot HVAC chiller telemetry system for PT Sinarmas Land at a commercial office building in BSD City, Tangerang. What started as a straightforward data logger install turned into a multi-visit integration project spanning August to October 2022 across the building team, Trane, and the building automation (BAS) vendor.
 
 ### Interfacing with Trane UC800 & BAS Coexistence
 
