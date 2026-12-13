@@ -20,7 +20,7 @@ The study looked at how squat depth and external load affect hip and knee joint 
 
 <figure>
   <img src="/images/projects/goblet-squat-opensim/mocap-calibration.jpg" alt="Static motion capture calibration trial with Plug-in-Gait markers in the Vicon lab" />
-  <figcaption>Static calibration trial with 19 Plug-in-Gait markers in the UNSW Vicon motion capture lab.</figcaption>
+  <figcaption>Static calibration trial of a handsome subject with 19 Plug-in-Gait markers in the UNSW Vicon motion capture lab.</figcaption>
 </figure>
 
 ### OpenSim Pipeline & Python Automation
