@@ -13,9 +13,9 @@ We built and deployed a pilot HVAC chiller data acquisition system for PT Sinarm
 
 ### Interfacing with Trane UC800 & BAS
 
-- **Modbus RTU Setup:** Trane's UC800 controller LINK port was not configured with Modbus RTU by default and had to be enabled using Trane's proprietary Tracer TU Service Tool.
-- **Validation with Trane:** Collaborated on-site with Trane's control engineer to enable Modbus RTU (`19200 baud, Even parity, 1 stop bit`) on a test chiller, interfaced Powerbrain's USR-N510 logger, and validated readings (chilled water setpoint, evaporator/condenser water temperatures, refrigerant pressures, and compressor parameters) using CAS Modbus Scanner and a custom `pymodbus` script against the chiller's AdaptiView display.
-- **BAS Bridging:** Enabling Modbus RTU on the UC800 interrupted the building BAS automated on/off communication. Coordinated with Sinarmas Land and the BAS vendor so our logger panel handled both Modbus RTU telemetry collection and command forwarding for the BAS.
+The first hurdle was that Trane's UC800 controller LINK port did not have Modbus RTU enabled by default. Reconfiguring it required Trane's proprietary Tracer TU Service Tool, so we worked on-site with Trane's control engineer to turn on Modbus RTU (`19200 baud, Even parity, 1 stop bit`) on a test chiller. From there we hooked up Powerbrain's USR-N510 logger, scanned the registers with CAS Modbus Scanner and a quick `pymodbus` script, and checked the values (chilled water setpoint, evaporator and condenser water temperatures, refrigerant pressures, and compressor parameters) against the chiller's AdaptiView display.
+
+Once Modbus RTU was enabled, though, it interrupted the building BAS's automated on/off control. After a round of talks between Sinarmas Land, Trane, and the BAS vendor, we put our logger panel in the middle so it could handle both Modbus RTU data collection and forward commands for the BAS.
 
 <figure>
   <img src="/images/projects/sml-hvac/deployment-diagram.png" alt="Deployment diagram connecting Trane UC800 chiller over RS-485 to Powerbrain panel, building router, cloud, and client JSON API" />
@@ -24,8 +24,7 @@ We built and deployed a pilot HVAC chiller data acquisition system for PT Sinarm
 
 ### Deployment & Data Pipeline
 
-- Installed a sealed wall-mounted panel box containing the USR-N510 RS-485 gateway, MikroTik hAP lite router, and single-board computer connected to the building network.
-- Streamed chiller telemetry via MQTT to Powerbrain's cloud server and exposed it through a JSON API.
+For the final install, we mounted a sealed panel box with the USR-N510 RS-485 gateway, a MikroTik hAP lite router, and a single-board computer hooked into the building network. Telemetry was sent over MQTT to Powerbrain's cloud server and exposed via a JSON API.
 
 <figure>
   <img src="/images/projects/sml-hvac/panel-box.jpg" alt="Wall-mounted Powerbrain panel box with USR-N510 gateway, MikroTik hAP lite router, and single-board computer" />
