@@ -43,7 +43,7 @@ ENTRY FORMAT:
 
 *Photo info: 19:03 AEDT, berthed at the Overseas Passenger Terminal | Celebrity Cruises (Edge-class), 130,818 GT, 306 m, 2,918 guests, built 2018 (Chantiers de l'Atlantique), IMO 9812705*
 
-Second sighting of the day, and the better-looking ship: rounded bow, clean lines, Harbour Bridge over her shoulder. Docked at Circular Quay, not sailing yet.
+Found after the Viking at the main quay terminal, beautiful prow. Not an X-bow, it turns out: Celebrity calls it a parabolic bow. Docked under the Harbour Bridge, not sailing yet.
 
 ### Viking Venus
 *2026-12-21, Sydney Harbour*
