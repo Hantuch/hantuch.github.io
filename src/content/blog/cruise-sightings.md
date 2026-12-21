@@ -1,0 +1,37 @@
+---
+title: "Cruise Sightings"
+date: 2026-12-21
+summary: "A running log of cruise ships spotted along the way."
+tags: ["cruises", "log"]
+draft: false
+---
+
+A simple log of cruise ship sightings.
+
+<!--
+AGENT INSTRUCTIONS (for Tessa / OpenClaw):
+
+To add a new cruise sighting:
+1. Save the photo to:
+   public/images/blog/cruise-sightings/YYYY-MM-DD-ship-slug.jpg
+   (lowercase ASCII, hyphens only, no spaces).
+2. In the frontmatter above:
+   - Set `date:` to the new sighting's YYYY-MM-DD date.
+   - Set `draft: false` (if it is still `true`).
+   - Do not change `title`, `summary`, or `tags`.
+3. Insert the new entry directly below the `NEW_ENTRY_BELOW` marker (newest first).
+4. In the image markdown path, omit `public/` (use `/images/blog/cruise-sightings/...`).
+5. Keep the writeup to 1 short paragraph max. Avoid em dashes and en dashes.
+
+ENTRY FORMAT:
+### <Ship Name>
+*<YYYY-MM-DD>, <Location>*
+
+![<Ship Name> at <Location>](/images/blog/cruise-sightings/<filename>)
+
+*Photo info: <camera / time / brief photo metadata>*
+
+<One short paragraph max about the sighting.>
+-->
+
+<!-- NEW_ENTRY_BELOW -->
