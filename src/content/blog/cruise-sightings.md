@@ -36,6 +36,15 @@ ENTRY FORMAT:
 
 <!-- NEW_ENTRY_BELOW -->
 
+### Celebrity Edge
+*2026-12-21, Circular Quay, Sydney*
+
+![Celebrity Edge at Circular Quay](/images/blog/cruise-sightings/2026-12-21-celebrity-edge.jpg)
+
+*Photo info: 19:03 AEDT, berthed at the Overseas Passenger Terminal | Celebrity Cruises (Edge-class), 130,818 GT, 306 m, 2,918 guests, built 2018 (Chantiers de l'Atlantique), IMO 9812705*
+
+Second sighting of the day, and the better-looking ship: rounded bow, clean lines, Harbour Bridge over her shoulder. Docked at Circular Quay, not sailing yet.
+
 ### Viking Venus
 *2026-12-21, Sydney Harbour*
 
