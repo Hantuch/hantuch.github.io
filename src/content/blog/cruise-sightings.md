@@ -41,6 +41,6 @@ ENTRY FORMAT:
 
 ![Viking Venus in Sydney Harbour](/images/blog/cruise-sightings/2026-12-21-viking-venus.jpg)
 
-*Photo info: 18:00 AEDT sail-away from White Bay | Viking Ocean (Star-class), 47,842 GT, 227 m, 930 guests, built 2021 (Fincantieri), IMO 9833175*
+*Photo info: Galaxy S24 Ultra, 18:13 AEDT, departing White Bay | Viking Ocean (Star-class), 47,842 GT, 227 m, 930 guests, built 2021 (Fincantieri), IMO 9833175*
 
 First sighting of the season, beautiful sunny day, it's leaving port. She looked like a queen leaving court, the tug a knight at her side. Chivalric, almost romantic.
