@@ -43,4 +43,4 @@ ENTRY FORMAT:
 
 *Photo info: sail-away at 18:00 AEDT from White Bay; 1920x2560, EXIF stripped in transit | Viking Ocean (Star-class), 47,842 GT, 227 m, 930 guests, built 2021 (Fincantieri), IMO 9833175*
 
-First sighting of the season, beautiful sunny day, it's leaving port.
+First sighting of the season, beautiful sunny day, it's leaving port. She looked like a queen leaving court, the tug a knight at her side. Chivalric, almost romantic.
