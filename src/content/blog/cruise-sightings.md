@@ -15,6 +15,7 @@ To add a new cruise sighting:
 1. Save the photo to:
    public/images/blog/cruise-sightings/YYYY-MM-DD-ship-slug.jpg
    (lowercase ASCII, hyphens only, no spaces).
+   Before saving: apply EXIF orientation, strip all EXIF metadata, resize to max 2048px on the long edge, and save as progressive JPEG at quality 85.
 2. In the frontmatter above:
    - Set `date:` to the new sighting's YYYY-MM-DD date.
    - Set `draft: false` (if it is still `true`).

@@ -18,10 +18,35 @@ const formattedDate = post.data.date.toISOString().slice(0, 10);
 <BaseLayout title={post.data.title} description={post.data.summary}>
   <a href="/blog" class="back-link">← Back to Blog</a>
 
-  <article class="prose">
+  <article class="prose" data-lightbox>
     <h2 class="page-title" style="margin-top: 0;">{post.data.title}</h2>
     <p class="article-meta">{formattedDate}</p>
 
     <Content />
   </article>
+
+  <dialog class="image-lightbox" id="image-lightbox" aria-label="Full size image">
+    <img src="" alt="" />
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById('image-lightbox') as HTMLDialogElement | null;
+    const dialogImg = dialog?.querySelector('img');
+    const imgs = document.querySelectorAll<HTMLImageElement>('.prose[data-lightbox] img');
+
+    imgs.forEach((img, index) => {
+      if (index > 0) img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('click', () => {
+        if (!dialog || !dialogImg) return;
+        dialogImg.src = img.currentSrc || img.src;
+        dialogImg.alt = img.alt || '';
+        dialog.showModal();
+      });
+    });
+
+    dialog?.addEventListener('click', () => {
+      dialog.close();
+    });
+  </script>
 </BaseLayout>
