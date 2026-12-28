@@ -42,9 +42,9 @@ ENTRY FORMAT:
 
 ![Seven Seas Explorer at White Bay](/images/blog/cruise-sightings/2026-12-28-seven-seas-explorer.jpg)
 
-*Photo info: 15:50 AEDT, from Observatory Hill steps, 10x telephoto | Regent Seven Seas Cruises (Explorer-class), 55,254 GT, 224 m, 750 guests, built 2016 (Fincantieri), IMO 9703150*
+*Photo info: 15:50 AEDT, from the high steps on Observatory Hill, 10x telephoto | Regent Seven Seas Cruises (Explorer-class), 55,254 GT, 224 m, 750 guests, built 2016 (Fincantieri), IMO 9703150*
 
-Almost skipped her, docked at White Bay and well off the walking path, but the 10x telephoto caught her from the Observatory Hill steps. Stern stacked with balconies and the Golden Grove tug below for scale.
+Almost skipped her, docked at White Bay and well off the walking path, but the 10x telephoto caught her while walking up the high steps to Observatory Hill. Stern stacked with balconies and the Golden Grove tug below for scale.
 
 ### Celebrity Edge
 *2026-12-21, Circular Quay, Sydney*
