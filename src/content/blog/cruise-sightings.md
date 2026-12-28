@@ -44,7 +44,7 @@ ENTRY FORMAT:
 
 *Photo info: 17:01 AEDT, departing Circular Quay | Royal Caribbean International (Quantum-class), 168,666 GT, 348 m, 4,905 guests, built 2015 (Meyer Werft), IMO 9656101*
 
-Star of the day. The biggest cruise ship in the southern hemisphere, leaving on her nine-night New Year trip to New Zealand. A marvel of engineering and decadence in equal measure.
+Star of the day. The biggest cruise ship in the southern hemisphere, leaving on her nine-night New Year trip to New Zealand. A marvel of engineering and decadence in equal measure, though she only gave one weak horn on the way out. No horn song. Disappointing.
 
 ### Seven Seas Explorer
 *2026-12-28, White Bay, Sydney*
