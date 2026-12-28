@@ -19,25 +19,65 @@ const featuredProjects = allProjects
       style="cursor: pointer;"
       title="click please"
     />
-    <script is:inline define:vars={{ avatars: SITE.avatars }}>
+    <script is:inline define:vars={{ avatarTiers: SITE.avatarTiers }}>
       (() => {
         const img = document.getElementById('hero-avatar');
-        if (!img || !avatars || avatars.length < 2) return;
+        if (!img || !avatarTiers || !avatarTiers.length) return;
 
+        const allImages = avatarTiers.flatMap((t) => t.images);
+        if (allImages.length === 0) return;
+
+        let current = null;
         let swapping = false;
 
-        const chooseNext = () => {
+        const pickFrom = (list) => list[Math.floor(Math.random() * list.length)];
+
+        const chooseInitial = () => {
+          const initialPool = avatarTiers
+            .filter((t) => t.initial && t.images.length > 0)
+            .flatMap((t) => t.images);
+          const base = initialPool.length > 0 ? initialPool : allImages;
           const prev = sessionStorage.getItem('lastAvatar');
-          const pool = avatars.filter((src) => src !== prev);
-          const next = pool[Math.floor(Math.random() * pool.length)];
+          const pool = base.length > 1 ? base.filter((src) => src !== prev) : base;
+          const next = pickFrom(pool.length > 0 ? pool : base);
+          current = next;
           sessionStorage.setItem('lastAvatar', next);
           return next;
         };
 
-        // Initial load: set immediately without extra flicker
-        img.src = chooseNext();
+        const chooseNext = () => {
+          const eligibleTiers = avatarTiers
+            .map((t) => ({
+              weight: t.weight,
+              images: t.images.filter((src) => src !== current),
+            }))
+            .filter((t) => t.weight > 0 && t.images.length > 0);
 
-        // Click: preload next photo and cross-fade smoothly
+          if (eligibleTiers.length === 0) return current;
+
+          const totalWeight = eligibleTiers.reduce((sum, t) => sum + t.weight, 0);
+          let roll = Math.random() * totalWeight;
+          let chosenTier = eligibleTiers[eligibleTiers.length - 1];
+          for (const tier of eligibleTiers) {
+            roll -= tier.weight;
+            if (roll < 0) {
+              chosenTier = tier;
+              break;
+            }
+          }
+
+          const next = pickFrom(chosenTier.images);
+          current = next;
+          sessionStorage.setItem('lastAvatar', next);
+          return next;
+        };
+
+        // Initial load: safe tier only, set immediately without extra flicker
+        img.src = chooseInitial();
+
+        if (allImages.length < 2) return;
+
+        // Click: roll weighted tier, preload next photo, and cross-fade smoothly
         img.addEventListener('click', () => {
           if (swapping) return;
           swapping = true;

@@ -1,3 +1,10 @@
+export interface AvatarTier {
+  name: string;
+  weight: number;
+  initial?: boolean;
+  images: string[];
+}
+
 export const SITE = {
   name: 'Hanif Rachmadani Siswanto',
   shortName: 'Hanif R. Siswanto',
@@ -6,15 +13,34 @@ export const SITE = {
   description:
     'Engineer & Master Student @ UNSW GSBME. Interests: neural decoding, neuromodulation, bionics, and accelerating human learning.',
   avatar: '/images/avatars/opera-night.jpg',
-  avatars: [
-    '/images/avatars/opera-night.jpg',
-    '/images/avatars/blue-mountains.jpg',
-    '/images/avatars/coastal.jpg',
-    '/images/avatars/opera-blazer.jpg',
-    '/images/avatars/cake.jpg',
-    '/images/avatars/library.jpg',
-    '/images/avatars/classic.jpg',
-  ],
+  avatarTiers: [
+    {
+      name: 'safe',
+      weight: 80,
+      initial: true,
+      images: [
+        '/images/avatars/opera-night.jpg',
+        '/images/avatars/library.jpg',
+        '/images/avatars/classic.jpg',
+      ],
+    },
+    {
+      name: 'cheeky',
+      weight: 18,
+      images: [
+        '/images/avatars/blue-mountains.jpg',
+        '/images/avatars/coastal.jpg',
+        '/images/avatars/opera-blazer.jpg',
+      ],
+    },
+    {
+      name: 'rare',
+      weight: 2,
+      images: [
+        '/images/avatars/cake.jpg',
+      ],
+    },
+  ] as AvatarTier[],
   cvPath: '/cv.pdf',
   links: {
     unswEmail: 'h.rachmadani@student.unsw.edu.au',
