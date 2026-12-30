@@ -44,7 +44,7 @@ ENTRY FORMAT:
 
 *Photo info: 08:24 AEDT, from the Circular Quay seawall, disembarking | Carnival Cruise Line (Splendor class), 113,300 GT, 290 m, 3,012 guests, built 2008 (Fincantieri), IMO 9333163*
 
-Woke up Wednesday morning to a botched Kiama to Gerringong coastal walk plan. Friend bailed last minute, already dressed up, so I said fuck it and went out to the city. Sydney morning is beautiful, but merciless to a foodie. Caught this beauty disembarking though, first time in my life looking at it, quite interesting demographics!
+Woke up Wednesday morning to a botched Kiama to Gerringong coastal walk plan. Friend bailed last minute, already dressed up, so I said fuck it and went out to the city. Sydney morning is beautiful, but merciless to a foodie. Caught this beauty disembarking though, first time in my life watching a full disembarkation, quite interesting demographics!
 
 On a bleaker note: a helicopter was hovering near the Harbour Bridge for a while and I didn't know what it was. Turns out a car was burning and its driver died. It was a news helicopter. Can't believe someone died in such close proximity, and nobody under would've known if not for the news. Reality of a big city.
 
