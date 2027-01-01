@@ -44,7 +44,6 @@ ENTRY FORMAT:
 
 *Photo info: 18:28 AEDT, from Barangaroo, 10x telephoto | AIDA Cruises (Sphinx-class), 71,304 GT, 253 m, 2,194 guests, built 2011 (Meyer Werft), IMO 9490040 + Azamara (R-class), 30,277 GT, 181 m, 702 guests, built 2001 (Chantiers de l'Atlantique), IMO 9216638*
 
-New Year's Day delivered a double berth at White Bay, two ships side by side. AIDAsol is the white wall on the right, 71,000 GT of German holiday machine, sailing out at 9pm. Azamara Pursuit on the left is the opposite animal, a 2001 R-class hull with a proper old-school bow, staying put until Saturday. Same water, two entirely different ideas of a cruise. Earlier that morning the Circular Quay berth had a phantom, a vessel listed only as Refer PANSW that came in at 2:30am and left at 10am with no name attached. Somebody out there does not want to be photographed.
 
 ### Carnival Splendor
 *2026-12-30, Circular Quay, Sydney*
