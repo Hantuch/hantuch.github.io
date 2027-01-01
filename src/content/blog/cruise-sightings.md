@@ -44,7 +44,7 @@ ENTRY FORMAT:
 
 *Photo info: 18:28 AEDT, from Barangaroo, 10x telephoto | AIDA Cruises (Sphinx-class), 71,304 GT, 253 m, 2,194 guests, built 2011 (Meyer Werft), IMO 9490040 + Azamara (R-class), 30,277 GT, 181 m, 702 guests, built 2001 (Chantiers de l'Atlantique), IMO 9216638*
 
-Well, it's the 1st day of 2027... and a sunny day at last! Went out with a friend for lunch and a walk along Circular Quay to Barangaroo and spotted these... the main Circular Quay terminal has no ship, btw...
+Well, it's the 1st day of 2027... and a sunny day at last! Went out with a friend for lunch and a walk along Circular Quay to Barangaroo and spotted these... the main Circular Quay terminal has no ship, by the way...
 
 Not much to comment since I didn't see them up close, but yeah.... 2 for 1
 
